@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saveetha University - Course Scheduler</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <h1>Saveetha University - Course Scheduler</h1>
+
+  <!-- Register -->
+  <div id="registerForm">
+    <input type="text" id="regUsername" placeholder="Username"/>
+    <input type="password" id="regPassword" placeholder="Password"/>
+    <button onclick="register()">Register</button>
+    <p><a href="#" onclick="showLogin()">Already have an account? Login</a></p>
+  </div>
+
+  <!-- Login -->
+  <div id="loginForm" style="display:none;">
+    <input type="text" id="loginUsername" placeholder="Username"/>
+    <input type="password" id="loginPassword" placeholder="Password"/>
+    <button onclick="login()">Login</button>
+    <p><a href="#" onclick="showRegister()">Don't have an account? Register</a></p>
+  </div>
+
+  <!-- Student Course Page -->
+  <div id="coursesPage" style="display:none;">
+    <h2>Available Courses</h2>
+    <ul id="courseList"></ul>
+    <button onclick="showTimetable()">View Timetable</button>
+  </div>
+
+  <!-- Student Timetable -->
+  <div id="timetablePage" style="display:none;">
+    <h2>Your Timetable</h2>
+    <table>
+      <tr><th>Course</th><th>Time</th><th>Action</th></tr>
+      <tbody id="timetableBody"></tbody>
+    </table>
+    <button onclick="backToCourses()">Back to Courses</button>
+  </div>
+
+  <!-- Admin Page -->
+  <div id="adminPage" style="display:none;">
+    <h2>Admin Panel</h2>
+
+    <h3>Add New Course</h3>
+    <input type="text" id="newCourseName" placeholder="Course Name" />
+    <input type="text" id="newCourseTime" placeholder="Time (e.g. Mon 10-12)" />
+    <input type="number" id="newCourseSeats" placeholder="Seats" />
+    <button onclick="addCourse()">Add Course</button>
+
+    <h3>All Courses</h3>
+    <ul id="adminCourseList"></ul>
+
+    <h3>All Users & Enrollments</h3>
+    <ul id="adminUserList"></ul>
+  </div>
+
+  <!-- Logout -->
+  <button id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
